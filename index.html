@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liang Lab · Food Science at Rutgers</title>
+  <meta name="description" content="The Liang Lab at Rutgers University. Nuanyi Liang is an Assistant Professor of Food Science studying the structure-function relationships of lipids, from food to brain.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-weight='bold' font-size='28' text-anchor='middle' fill='%23fff'%3ELL%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* ---------- Colours and fonts (Rutgers scarlet, black, gray; serif headings, sans text) ---------- */
+    :root {
+      --scarlet: #cc0033;
+      --scarlet-dark: #a50029;
+      --gray: #5f6a72;
+      --text: #222222;
+      --light: #f6f7f2;
+      --rule: #d5d6d2;
+      --serif: "PT Serif", Georgia, "Times New Roman", serif;
+      --sans: "Source Sans 3", "Source Sans Pro", Helvetica, Arial, sans-serif;
+
+      --bs-body-bg: #ffffff;
+      --bs-body-color: var(--text);
+      --bs-body-font-family: var(--sans);
+      --bs-body-font-size: 1.125rem;
+      --bs-body-line-height: 1.6;
+      --bs-link-color-rgb: 204, 0, 51;
+      --bs-link-hover-color-rgb: 165, 0, 41;
+    }
+
+    /* ---------- Base ---------- */
+    html { scroll-padding-top: 4.5rem; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 700; color: #000; }
+    :focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+    .ico {
+      width: 1em; height: 1em; flex: none; vertical-align: -.125em;
+      fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .btn { border-radius: 0; }
+    .btn-scarlet {
+      --bs-btn-color: #fff; --bs-btn-bg: var(--scarlet); --bs-btn-border-color: var(--scarlet);
+      --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--scarlet-dark); --bs-btn-hover-border-color: var(--scarlet-dark);
+      --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--scarlet-dark); --bs-btn-active-border-color: var(--scarlet-dark);
+      display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; padding: .55rem 1.1rem;
+    }
+    /* A link that reads as plain bold text; it underlines when pointed at */
+    .plain-link { color: inherit; font-weight: 700; text-decoration: none; }
+    .plain-link:hover, .plain-link:focus { color: inherit; text-decoration: underline; }
+
+    /* ---------- Top bar and navigation ---------- */
+    .top-bar { background: var(--scarlet); color: #fff; font-size: .95rem; font-weight: 600; padding: .5rem 0; }
+    .top-bar a { color: #fff; text-decoration: none; }
+    .top-bar a:hover { text-decoration: underline; }
+    .top-bar .sep { opacity: .6; margin: 0 .6rem; }
+
+    #siteNav { background: var(--light); border-bottom: 1px solid var(--rule); padding-block: .3rem; }
+    #siteNav .navbar-brand { font-family: var(--serif); font-weight: 700; font-size: 1.35rem; color: #000; }
+    #siteNav .nav-link { color: var(--scarlet); font-weight: 600; font-size: 1.05rem; padding: .5rem .9rem; border-bottom: 3px solid transparent; }
+    #siteNav .nav-link:hover { color: var(--scarlet-dark); text-decoration: underline; }
+    #siteNav .nav-link.active { color: #000; border-bottom-color: var(--scarlet); }
+
+    /* ---------- Header ---------- */
+    .hero { padding-block: 3rem; }
+    .hero h1 { font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 1.15; margin-bottom: .6rem; }
+    .hero .role { font-size: 1.3rem; font-weight: 600; margin-bottom: .1rem; }
+    .hero .dept { color: var(--gray); margin-bottom: 1.25rem; }
+    .hero .tagline { font-size: 1.3rem; margin-bottom: 1.5rem; }
+    .photo-box { background: var(--light); border: 1px solid var(--rule); padding: .5rem; max-width: 17rem; margin: 0 auto; }
+    @media (min-width: 768px) { .photo-box { margin: 0 0 0 auto; } }
+    .photo-box img { display: block; width: 100%; height: auto; }
+
+    /* ---------- Sections ---------- */
+    .section { padding-block: 3rem; border-top: 1px solid var(--rule); }
+    .section h2 { position: relative; font-size: 2rem; margin-bottom: 1.5rem; padding-bottom: .65rem; }
+    .section h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 3.5rem; height: 4px; background: var(--scarlet); }
+    .subtitle { font-family: var(--serif); font-weight: 700; font-size: 1.5rem; color: #000; margin-bottom: .35rem; }
+    .keywords { color: var(--gray); font-weight: 600; margin-bottom: 1rem; }
+    .keywords span + span::before { content: "·"; margin: 0 .5rem; }
+
+    /* ---------- Research ---------- */
+    .theme { height: 100%; display: flex; flex-direction: column; border: 1px solid var(--rule); border-top: 4px solid var(--scarlet); padding: 1.5rem; }
+    .theme h3 { display: flex; align-items: center; gap: .6rem; font-size: 1.5rem; margin-bottom: .75rem; }
+    .theme-icon { display: inline-flex; color: var(--scarlet); font-size: 2rem; text-decoration: none; }
+    .theme-icon:hover { color: var(--scarlet-dark); }
+    .q-label { font-weight: 700; margin-bottom: .35rem; }
+    .questions { padding-left: 1.25rem; margin-bottom: 1.25rem; }
+    .questions li { margin-bottom: .3rem; }
+    .theme-link { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; }
+    .closing { font-weight: 600; margin: 1.75rem 0 0; }
+
+    /* ---------- Publications ---------- */
+    .pub-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-bottom: .5rem; }
+    .filter-group { display: inline-flex; }
+    .filter {
+      display: inline-flex; align-items: center; gap: .4rem; border: 1px solid var(--scarlet); background: #fff;
+      color: var(--scarlet); font-size: 1rem; font-weight: 600; padding: .4rem 1rem; border-radius: 0;
+    }
+    .filter + .filter { margin-left: -1px; }
+    .filter:hover { background: #fbe9ee; }
+    .filter.is-active { background: var(--scarlet); color: #fff; }
+    .filter .count { font-weight: 400; }
+    .pub-status { color: var(--gray); font-size: 1rem; }
+
+    .pub-list { list-style: none; margin: 1.25rem 0 0; padding: 1.25rem 0 0; border-top: 1px solid var(--rule); display: grid; row-gap: 1rem; }
+    .pub { display: grid; grid-template-columns: 3.2rem 1fr; column-gap: .5rem; }
+    .pub-tags { display: flex; gap: .3rem; padding-top: .25rem; color: var(--scarlet); font-size: 1.2rem; }
+    .tag { display: inline-flex; }
+    .pub-title { font-weight: 600; color: #000; }
+    a.pub-title { text-decoration: none; }
+    a.pub-title:hover { color: var(--scarlet); text-decoration: underline; }
+    .pub-meta { font-size: 1rem; color: var(--gray); }
+    .pub-meta strong { color: var(--text); }
+    .pub-more { margin: 1.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+    @media (max-width: 575.98px) {
+      .pub { grid-template-columns: 1fr; }
+      .pub-tags { margin-bottom: .1rem; }
+      .pub-tags:empty { display: none; }
+    }
+
+    /* ---------- Join ---------- */
+    .role-card h3 { font-family: var(--sans); font-size: 1.25rem; margin-bottom: .35rem; }
+    .role-card p { margin-bottom: .4rem; }
+    .job-list { padding-left: 1.25rem; margin: 0; }
+    .job-list li { margin-bottom: .3rem; }
+
+    /* ---------- Gallery ---------- */
+    .gtab-labels { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--rule); margin-bottom: 1.5rem; }
+    .gtab-labels label {
+      cursor: pointer; padding: .5rem 1rem; margin-bottom: -1px; color: var(--scarlet); font-weight: 600;
+      border: 1px solid transparent; border-top: 3px solid transparent;
+    }
+    .gtab-labels label:hover { text-decoration: underline; }
+    .gpane { display: none; }
+    #gtab-teaching:checked ~ .gpanes > #pane-teaching,
+    #gtab-group:checked ~ .gpanes > #pane-group,
+    #gtab-dept:checked ~ .gpanes > #pane-dept { display: block; }
+    #gtab-teaching:checked ~ .gtab-labels label[for="gtab-teaching"],
+    #gtab-group:checked ~ .gtab-labels label[for="gtab-group"],
+    #gtab-dept:checked ~ .gtab-labels label[for="gtab-dept"] {
+      color: #000; cursor: default; text-decoration: none;
+      border-color: var(--rule) var(--rule) #fff; border-top: 3px solid var(--scarlet);
+    }
+    #gtab-teaching:focus-visible ~ .gtab-labels label[for="gtab-teaching"],
+    #gtab-group:focus-visible ~ .gtab-labels label[for="gtab-group"],
+    #gtab-dept:focus-visible ~ .gtab-labels label[for="gtab-dept"] { outline: 3px solid #000; outline-offset: 2px; }
+
+    .gallery-intro { margin-bottom: 1.5rem; }
+    .shot { margin: 0; }
+    .shot-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+    /* Every tile is the same 4:3 box and always shows the whole picture */
+    .shot img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: var(--light); border: 1px solid var(--rule); }
+    .shot figcaption { font-size: .95rem; color: var(--gray); margin-top: .4rem; }
+    .highlight { padding-block: 1.75rem; border-top: 1px solid var(--rule); }
+    .highlight:first-of-type { border-top: 0; padding-top: .25rem; }
+    .highlight:last-of-type { padding-bottom: 0; }
+    .hl-num { font-weight: 700; }
+
+    /* ---------- Photo viewer ---------- */
+    #lightbox { border: 0; padding: 0; background: transparent; overflow: visible; max-width: min(94vw, 1200px); max-height: none; }
+    #lightbox::backdrop { background: rgba(0, 0, 0, .88); }
+    #lightboxImg { display: block; width: auto; height: auto; max-width: 100%; max-height: 80vh; margin: 0 auto; }
+    #lightboxCap { color: #fff; text-align: center; margin: .6rem 0 0; }
+    .lightbox-close { position: absolute; top: -2.6rem; right: 0; border: 0; background: none; color: #fff; font-size: 2rem; line-height: 1; padding: .25rem .5rem; cursor: pointer; }
+
+    /* ---------- Footer ---------- */
+    .site-footer { background: #000; color: #fff; border-top: 6px solid var(--scarlet); padding-block: 2rem; font-size: 1rem; }
+    .site-footer a { color: #fff; }
+  </style>
+  <noscript><style>#siteNav .navbar-collapse { display: block !important; } #siteNav .navbar-toggler { display: none; }</style></noscript>
+</head>
+
+<body>
+  <a class="visually-hidden-focusable d-block p-2" href="#bio">Skip to content</a>
+
+  <!-- Icon sprite (Lucide icons, ISC license) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="i-wheat" viewBox="0 0 24 24"><path d="M2 22 16 8"/><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z"/><path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/><path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/><path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  </svg>
+
+  <!-- ============ Top bar ============ -->
+  <div class="top-bar">
+    <div class="container">
+      <a href="https://www.rutgers.edu/">Rutgers University</a><span class="sep" aria-hidden="true">|</span><a href="https://foodsci.rutgers.edu/">Department of Food Science</a>
+    </div>
+  </div>
+
+  <!-- ============ Navigation ============ -->
+  <nav id="siteNav" class="navbar navbar-expand-md sticky-top" aria-label="Main">
+    <div class="container">
+      <a class="navbar-brand" href="#top">Liang Lab</a>
+      <button class="navbar-toggler" type="button" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#bio">Bio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#research">Research</a></li>
+          <li class="nav-item"><a class="nav-link" href="#publications">Publications</a></li>
+          <li class="nav-item"><a class="nav-link" href="#join">Opportunities</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ 1. Header and contact ============ -->
+  <header id="top" class="hero">
+    <div class="container">
+      <div class="row align-items-center gy-4">
+        <div class="col-md-8">
+          <h1>Nuanyi Liang, Ph.D.</h1>
+          <p class="role">Assistant Professor, Department of Food Science</p>
+          <p class="dept">Rutgers University</p>
+          <p class="tagline">Structure–function relationships of diverse lipids, from food to brain.</p>
+          <a class="btn btn-scarlet" href="mailto:nl628@sebs.rutgers.edu">
+            <svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>nl628@sebs.rutgers.edu
+          </a>
+        </div>
+        <div class="col-md-4">
+          <div class="photo-box">
+            <img src="images/headshot.jpg" alt="Nuanyi Liang" width="884" height="1100">
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ 2. Bio ============ -->
+    <section id="bio" class="section">
+      <div class="container">
+        <h2>Bio</h2>
+        <p class="mb-0">I am an Assistant Professor in the Department of Food Science at Rutgers University. I earned my Ph.D. from the University of Alberta and trained as a postdoctoral scholar at the University of California, Davis, before joining Rutgers in 2025. I am a member of the Rutgers Center for Lipid Research.</p>
+      </div>
+    </section>
+
+    <!-- ============ 3. Research ============ -->
+    <section id="research" class="section">
+      <div class="container">
+        <h2>Research</h2>
+        <p class="subtitle">Lipid biochemistry from food to brain</p>
+        <p class="keywords"><span>Metabolomics</span><span>Lipidomics</span><span>Oxylipins</span><span>Chronic diseases</span><span>Food upcycling</span></p>
+        <p class="mb-4">Lipids in our food and in our bodies serve as structural components and signaling molecules, shaping inflammation, blood flow, and the way cells interact with one another. Our research follows these functional lipids across two worlds: the foods we make, and the body and brain as they age.</p>
+
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="theme theme-food">
+              <h3>
+                <a class="theme-icon" href="#publications" data-filter-link="food" title="Publications about food" aria-label="Publications about food">
+                  <svg class="ico" aria-hidden="true"><use href="#i-wheat"/></svg>
+                </a>
+                Lipids in food
+              </h3>
+              <p>Plants and food microbes produce lipids with a range of useful functions. We study how these lipids are formed, how to measure them, and how they can help make food safer and longer-lasting, with less waste.</p>
+              <p class="q-label">Questions we ask:</p>
+              <ul class="questions">
+                <li>Are there overlooked features of lipids that contribute to the functional value of our food?</li>
+                <li>How does the structure of a lipid determine its functions?</li>
+                <li>Can lipids from natural sources help to keep food fresh and functional?</li>
+              </ul>
+              <a class="theme-link" href="#publications" data-filter-link="food">
+                Publications about food <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="theme theme-brain">
+              <h3>
+                <a class="theme-icon" href="#publications" data-filter-link="brain" title="Publications about brain health" aria-label="Publications about brain health">
+                  <svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg>
+                </a>
+                Lipids and brain health
+              </h3>
+              <p>A drop of blood carries thousands of small molecules, including lipids, that reflect our diet, our environment, and our health. Some of this information is even carried across the blood–brain barrier. Using metabolomics and lipidomics, we look for molecular patterns in blood that accompany, and may contribute to, cognitive decline, Alzheimer’s disease, and other types of dementia.</p>
+              <p class="q-label">Questions we ask:</p>
+              <ul class="questions">
+                <li>What can molecules in our blood tell us about the aging brain?</li>
+                <li>How are inflammation and lipid signals linked to cognitive decline?</li>
+                <li>How do diet and environment leave their mark on our (lipid) metabolism?</li>
+              </ul>
+              <a class="theme-link" href="#publications" data-filter-link="brain">
+                Publications about brain health <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <p class="closing">Our long-term aim is to connect the two: to understand how diet shapes brain health, and to improve diets in ways that support healthy aging.</p>
+      </div>
+    </section>
+
+    <!-- ============ 4. Publications ============ -->
+    <!-- To add a paper: copy one <li class="pub"> block into the list (newest first).
+         data-tags can be "food", "brain", or "food brain". -->
+    <section id="publications" class="section">
+      <div class="container">
+        <h2>Selected Publications</h2>
+
+        <div class="pub-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter publications">
+            <button type="button" class="filter" data-filter="food" aria-pressed="false">
+              <svg class="ico" aria-hidden="true"><use href="#i-wheat"/></svg>Food <span class="count" data-count="food"></span>
+            </button>
+            <button type="button" class="filter" data-filter="brain" aria-pressed="false">
+              <svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg>Brain <span class="count" data-count="brain"></span>
+            </button>
+          </div>
+          <span id="pubStatus" class="pub-status" aria-live="polite"></span>
+        </div>
+
+        <ul class="pub-list">
+          <li class="pub" data-tags="food brain">
+            <span class="pub-tags"><span class="tag tag-food"><svg class="ico" aria-hidden="true"><use href="#i-wheat"/></svg><span class="visually-hidden">Food</span></span><span class="tag tag-brain"><svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg><span class="visually-hidden">Brain</span></span></span>
+            <div>
+              <a class="pub-title" href="https://doi.org/10.1016/j.biopha.2026.119009">Milk fat-globules derived from whey protein phospholipid concentrate prevent high-fat diet induced cognitive impairment in Wistar rats in a manner associated with increased brain neuronal connectivity and sphingolipid clearance</a>
+              <div class="pub-meta">Sylvestre DA, <strong>Liang N</strong>, et al. · <em>Biomedicine &amp; Pharmacotherapy</em>, 2026</div>
+            </div>
+          </li>
+          <li class="pub" data-tags="brain">
+            <span class="pub-tags"><span class="tag tag-brain"><svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg><span class="visually-hidden">Brain</span></span></span>
+            <div>
+              <a class="pub-title" href="https://doi.org/10.1186/s13195-025-01939-9">Metabolic alteration in oxylipins and endocannabinoids point to an important role for soluble epoxide hydrolase and inflammation in Alzheimer’s disease: finding from Alzheimer’s Disease Neuroimaging Initiative</a>
+              <div class="pub-meta">Borkowski K, Yin C, Kindt A, <strong>Liang N</strong>, et al. · <em>Alzheimer’s Research &amp; Therapy</em>, 2026</div>
+            </div>
+          </li>
+          <li class="pub" data-tags="brain">
+            <span class="pub-tags"><span class="tag tag-brain"><svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg><span class="visually-hidden">Brain</span></span></span>
+            <div>
+              <a class="pub-title" href="https://doi.org/10.1002/alz.70718">Metabolic and vascular contributions to dementia: soluble epoxide hydrolase-derived linoleic acid oxylipins and glycemic status are related to cerebral small vessel disease markers, atrophy, and cognitive performance</a>
+              <div class="pub-meta">Ryoo SW, Lin WZ, Magliocco A, et al., <strong>Liang N</strong>, et al. · <em>Alzheimer’s &amp; Dementia</em>, 2025</div>
+            </div>
+          </li>
+          <li class="pub" data-tags="brain">
+            <span class="pub-tags"><span class="tag tag-brain"><svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg><span class="visually-hidden">Brain</span></span></span>
+            <div>
+              <a class="pub-title" href="https://doi.org/10.1186/s13024-025-00888-z">APOE genotype influences on the brain metabolome of aging mice: role for mitochondrial energetics in mechanisms of resilience in APOE2 genotype</a>
+              <div class="pub-meta">Borkowski K, <strong>Liang N</strong>, Zhao N, et al. · <em>Molecular Neurodegeneration</em>, 2025</div>
+            </div>
+          </li>
+          <li class="pub" data-tags="brain">
+            <span class="pub-tags"><span class="tag tag-brain"><svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg><span class="visually-hidden">Brain</span></span></span>
+            <div>
+              <a class="pub-title" href="https://doi.org/10.1172/jci.insight.175917">Air pollution and Alzheimer disease phenotype deplete esterified proresolving lipid mediator reserves in the brain</a>
+              <div class="pub-meta">Taha AY, Shen Q, Otoki Y, <strong>Liang N</strong>, et al. · <em>JCI Insight</em>, 2025</div>
+            </div>
+          </li>
+          <li class="pub" data-tags="brain">
+            <span class="pub-tags"><span class="tag tag-brain"><svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg><span class="visually-hidden">Brain</span></span></span>
+            <div>
+              <a class="pub-title" href="https://doi.org/10.1038/s41598-024-67177-5">Peripheral inflammation is associated with brain atrophy and cognitive decline linked to mild cognitive impairment and Alzheimer’s disease</a>
+              <div class="pub-meta"><strong>Liang N</strong>, Nho K, Newman JW, et al. · <em>Scientific Reports</em>, 2024</div>
+            </div>
+          </li>
+          <li class="pub" data-tags="brain">
+            <span class="pub-tags"><span class="tag tag-brain"><svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg><span class="visually-hidden">Brain</span></span></span>
+            <div>
+              <a class="pub-title" href="https://doi.org/10.1016/j.plipres.2023.101265">Oxylipin transport by lipoprotein particles and its functional implications for cardiometabolic and neurological disorders</a>
+              <div class="pub-meta"><strong>Liang N</strong>, Harsch BA, Zhou S, et al. · <em>Progress in Lipid Research</em>, 2024</div>
+            </div>
+          </li>
+          <li class="pub" data-tags="brain">
+            <span class="pub-tags"><span class="tag tag-brain"><svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg><span class="visually-hidden">Brain</span></span></span>
+            <div>
+              <a class="pub-title" href="https://doi.org/10.1161/jaha.122.026901">Soluble epoxide hydrolase derived linoleic acid oxylipins, small vessel disease markers, and neurodegeneration in stroke</a>
+              <div class="pub-meta">Yu D, <strong>Liang N</strong>, Zebarth J, et al. · <em>Journal of the American Heart Association</em>, 2023</div>
+            </div>
+          </li>
+          <li class="pub" data-tags="food">
+            <span class="pub-tags"><span class="tag tag-food"><svg class="ico" aria-hidden="true"><use href="#i-wheat"/></svg><span class="visually-hidden">Food</span></span></span>
+            <div>
+              <a class="pub-title" href="https://doi.org/10.1016/j.ijfoodmicro.2022.109938">Antifungal cultures and metabolites of lactic acid bacteria for use in dairy fermentations</a>
+              <div class="pub-meta"><strong>Liang N</strong>*, Zhao Z*, Curtis JM, Gänzle MG · <em>International Journal of Food Microbiology</em>, 2022 (* Co-first authors)</div>
+            </div>
+          </li>
+          <li class="pub" data-tags="brain">
+            <span class="pub-tags"><span class="tag tag-brain"><svg class="ico" aria-hidden="true"><use href="#i-brain"/></svg><span class="visually-hidden">Brain</span></span></span>
+            <div>
+              <a class="pub-title" href="https://doi.org/10.1016/j.etap.2022.103875">Chronic exposure to traffic-related air pollution reduces lipid mediators of linoleic acid and soluble epoxide hydrolase in serum of female rats</a>
+              <div class="pub-meta"><strong>Liang N</strong>, Emami S, Patten KT, et al. · <em>Environmental Toxicology and Pharmacology</em>, 2022</div>
+            </div>
+          </li>
+          <li class="pub" data-tags="food">
+            <span class="pub-tags"><span class="tag tag-food"><svg class="ico" aria-hidden="true"><use href="#i-wheat"/></svg><span class="visually-hidden">Food</span></span></span>
+            <div>
+              <a class="pub-title" href="https://doi.org/10.3390/dairy3020022">Glycoproteomic and lipidomic characterization of industrially produced whey protein phospholipid concentrate with emphasis on antimicrobial xanthine oxidase, oxylipins and small milk fat globules</a>
+              <div class="pub-meta">Ozturk G, <strong>Liang N</strong>, Bhattacharya M, et al. · <em>Dairy</em>, 2022</div>
+            </div>
+          </li>
+          <li class="pub" data-tags="food">
+            <span class="pub-tags"><span class="tag tag-food"><svg class="ico" aria-hidden="true"><use href="#i-wheat"/></svg><span class="visually-hidden">Food</span></span></span>
+            <div>
+              <a class="pub-title" href="https://doi.org/10.1016/j.plefa.2021.102316">Feeding mice a diet high in oxidized linoleic acid metabolites does not alter liver oxylipin concentrations</a>
+              <div class="pub-meta"><strong>Liang N</strong>, Hennebelle M, Gaul S, et al. · <em>Prostaglandins, Leukotrienes and Essential Fatty Acids</em>, 2021</div>
+            </div>
+          </li>
+          <li class="pub" data-tags="food">
+            <span class="pub-tags"><span class="tag tag-food"><svg class="ico" aria-hidden="true"><use href="#i-wheat"/></svg><span class="visually-hidden">Food</span></span></span>
+            <div>
+              <a class="pub-title" href="https://doi.org/10.1016/j.fm.2020.103720">3-Hydroxypropionic acid contributes to the antibacterial activity of glycerol metabolism by the food microbe <em>Limosilactobacillus reuteri</em></a>
+              <div class="pub-meta"><strong>Liang N</strong>, Neužil-Bunešová V, Tejnecký V, Gänzle M, Schwab C · <em>Food Microbiology</em>, 2021</div>
+            </div>
+          </li>
+          <li class="pub" data-tags="food">
+            <span class="pub-tags"><span class="tag tag-food"><svg class="ico" aria-hidden="true"><use href="#i-wheat"/></svg><span class="visually-hidden">Food</span></span></span>
+            <div>
+              <a class="pub-title" href="https://doi.org/10.1139/cjps-2020-0113">Investigating the potential of unsaturated fatty acids as antifungal crop protective agents</a>
+              <div class="pub-meta">Yasari A*, <strong>Liang N</strong>*, Foroutan A, et al. · <em>Canadian Journal of Plant Science</em>, 2021 (* Co-first authors)</div>
+            </div>
+          </li>
+          <li class="pub" data-tags="food">
+            <span class="pub-tags"><span class="tag tag-food"><svg class="ico" aria-hidden="true"><use href="#i-wheat"/></svg><span class="visually-hidden">Food</span></span></span>
+            <div>
+              <a class="pub-title" href="https://doi.org/10.1016/j.foodres.2020.109237">Structure-function relationships of antifungal monohydroxy unsaturated fatty acids (HUFA) of plant and bacterial origin</a>
+              <div class="pub-meta"><strong>Liang N</strong>, Dacko A, Tan AK, et al. · <em>Food Research International</em>, 2020</div>
+            </div>
+          </li>
+          <li class="pub" data-tags="food">
+            <span class="pub-tags"><span class="tag tag-food"><svg class="ico" aria-hidden="true"><use href="#i-wheat"/></svg><span class="visually-hidden">Food</span></span></span>
+            <div>
+              <a class="pub-title" href="https://doi.org/10.1021/acs.jafc.0c02688">Identification and quantitation of hydroxy fatty acids in fermented sausage samples</a>
+              <div class="pub-meta"><strong>Liang N</strong>, Tang K, Curtis JM, Gänzle MG · <em>Journal of Agricultural and Food Chemistry</em>, 2020</div>
+            </div>
+          </li>
+          <li class="pub" data-tags="food">
+            <span class="pub-tags"><span class="tag tag-food"><svg class="ico" aria-hidden="true"><use href="#i-wheat"/></svg><span class="visually-hidden">Food</span></span></span>
+            <div>
+              <a class="pub-title" href="https://doi.org/10.1039/9781788013109-00175">Conventional and current methods for the analysis of hydroxy fatty acids</a>
+              <div class="pub-meta"><strong>Liang N</strong>, Curtis JM · Book chapter, Royal Society of Chemistry, 2020</div>
+            </div>
+          </li>
+          <li class="pub" data-tags="food">
+            <span class="pub-tags"><span class="tag tag-food"><svg class="ico" aria-hidden="true"><use href="#i-wheat"/></svg><span class="visually-hidden">Food</span></span></span>
+            <div>
+              <a class="pub-title" href="https://doi.org/10.1016/j.ijfoodmicro.2018.09.007">Exploiting synergies of sourdough and antifungal organic acids to delay fungal spoilage of bread</a>
+              <div class="pub-meta">Quattrini M*, <strong>Liang N</strong>*, Fortina MG, et al. · <em>International Journal of Food Microbiology</em>, 2019 (* Co-first authors)</div>
+            </div>
+          </li>
+          <li class="pub" data-tags="food">
+            <span class="pub-tags"><span class="tag tag-food"><svg class="ico" aria-hidden="true"><use href="#i-wheat"/></svg><span class="visually-hidden">Food</span></span></span>
+            <div>
+              <a class="pub-title" href="https://doi.org/10.1021/acs.jafc.7b05658">High-speed counter-current chromatography (HSCCC) purification of antifungal hydroxy unsaturated fatty acids from plant-seed oil and <em>Lactobacillus</em> cultures</a>
+              <div class="pub-meta"><strong>Liang N</strong>, Cai P, Wu D, et al. · <em>Journal of Agricultural and Food Chemistry</em>, 2017</div>
+            </div>
+          </li>
+          <li class="pub" data-tags="food">
+            <span class="pub-tags"><span class="tag tag-food"><svg class="ico" aria-hidden="true"><use href="#i-wheat"/></svg><span class="visually-hidden">Food</span></span></span>
+            <div>
+              <a class="pub-title" href="https://doi.org/10.3389/fmicb.2016.01561">Characterization of linoleate 10-hydratase of <em>Lactobacillus plantarum</em> and novel antifungal metabolites</a>
+              <div class="pub-meta">Chen YY, <strong>Liang NY</strong>, Curtis JM, Gänzle MG · <em>Frontiers in Microbiology</em>, 2016</div>
+            </div>
+          </li>
+        </ul>
+
+        <p class="pub-more">
+          Full list:
+          <a href="https://scholar.google.com/citations?user=gyDx-X8AAAAJ">Google Scholar</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 5. Join us ============ -->
+    <section id="join" class="section">
+      <div class="container">
+        <h2>Work With Us</h2>
+        <p class="mb-4">We are building our research group at Rutgers and hope to hear from curious, motivated people at every stage.</p>
+        <div class="row g-4">
+          <div class="col-md-4 role-card">
+            <h3>Postdoctoral researchers</h3>
+            <p><strong>We are hiring!</strong> Please apply through the official postings below:</p>
+            <ul class="job-list">
+              <li><a href="https://jobs.rutgers.edu/postings/272018">Analytical chemist who works with mass spectrometry</a></li>
+              <li><a href="https://jobs.rutgers.edu/postings/279789">Biologist who works on lipid and lipoprotein metabolism</a></li>
+            </ul>
+          </div>
+          <div class="col-md-4 role-card">
+            <h3>Graduate students</h3>
+            <p>Students join through the Rutgers Graduate Program in Food Science. Before applying, please email us your CV and a few lines about your interests.</p>
+          </div>
+          <div class="col-md-4 role-card">
+            <h3>Undergraduates</h3>
+            <p>Rutgers students looking for research experience are welcome to get in touch.</p>
+          </div>
+        </div>
+        <p class="mt-4">Backgrounds in food science, chemistry (especially analytical chemistry), biochemistry, nutrition, microbiology, and related fields are all a great fit.</p>
+        <a class="btn btn-scarlet" href="mailto:nl628@sebs.rutgers.edu?subject=Joining%20your%20research%20group">
+          <svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Get in touch
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ 6. Lab news and gallery ============ -->
+    <!-- To add a photo: put the picture in images/gallery/ and a smaller copy in images/gallery/thumbs/,
+         then copy one <div class="col-…"><figure class="shot">…</figure></div> block and change the file names,
+         the alt text, and the caption. Clicking a photo opens the larger picture. -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <h2>Gallery</h2>
+        <input class="visually-hidden gtab" type="radio" name="gtab" id="gtab-teaching" aria-controls="pane-teaching" checked>
+        <input class="visually-hidden gtab" type="radio" name="gtab" id="gtab-group" aria-controls="pane-group">
+        <input class="visually-hidden gtab" type="radio" name="gtab" id="gtab-dept" aria-controls="pane-dept">
+        <div class="gtab-labels">
+          <label for="gtab-teaching">Our Classroom</label>
+          <label for="gtab-group">Our Research Group</label>
+          <label for="gtab-dept">Our Department and Campus</label>
+        </div>
+
+        <div class="gpanes">
+          <!-- Our classroom -->
+          <div class="gpane" id="pane-teaching">
+            <div class="gallery-intro">
+              <p>I have the great pleasure of co-teaching Principles of Food Science, both the lectures (11:400:201) and the lab (11:400:202). The course was designed by my colleague, the legendary <strong>Dr. Karen Schaich</strong>, who has kindly let me add a bit of my own flavor to the way we teach this iconic course.</p>
+              <p>In the lab sessions, we make and modify recipes to get to the bottom of the food chemistry behind everyday foods. Here are a few snapshots of the fun moments.</p>
+            </div>
+            <div class="row g-3 g-md-4">
+              <div class="col-6 col-md-4 col-lg-3"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Class selfie with students"><img src="images/gallery/thumbs/classroom-01-class.jpg" data-full="images/gallery/classroom-01-class.jpg" alt="Class selfie with students" width="800" height="616" loading="lazy"></button><figcaption>A selfie with my lovely students at the end of the semester.</figcaption></figure></div>
+              <div class="col-6 col-md-4 col-lg-3"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Slices of different breads on paper plates"><img src="images/gallery/thumbs/classroom-02-bread-types.jpg" data-full="images/gallery/classroom-02-bread-types.jpg" alt="Slices of different breads on paper plates" width="800" height="454" loading="lazy"></button><figcaption>We experimented with making different types of bread. Hope we have your favorite covered!</figcaption></figure></div>
+              <div class="col-6 col-md-4 col-lg-3"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Two bread slices side by side"><img src="images/gallery/thumbs/classroom-03-two-loaves.jpg" data-full="images/gallery/classroom-03-two-loaves.jpg" alt="Two bread slices side by side" width="800" height="502" loading="lazy"></button><figcaption>Can you guess which loaf was kneaded?</figcaption></figure></div>
+              <div class="col-6 col-md-4 col-lg-3"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Gluten balls in the oven"><img src="images/gallery/thumbs/classroom-04-gluten-oven.jpg" data-full="images/gallery/classroom-04-gluten-oven.jpg" alt="Gluten balls in the oven" width="800" height="600" loading="lazy"></button><figcaption>Visualizing the gluten networks by making gluten dough balls.</figcaption></figure></div>
+              <div class="col-6 col-md-4 col-lg-3"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Baked gluten balls from different flours"><img src="images/gallery/thumbs/classroom-05-gluten-baked.jpg" data-full="images/gallery/classroom-05-gluten-baked.jpg" alt="Baked gluten balls from different flours" width="800" height="584" loading="lazy"></button><figcaption>How much gluten are we eating in different types of bread?</figcaption></figure></div>
+              <div class="col-6 col-md-4 col-lg-3"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Cakes baking in the oven"><img src="images/gallery/thumbs/classroom-06-oven.jpg" data-full="images/gallery/classroom-06-oven.jpg" alt="Cakes baking in the oven" width="640" height="360" loading="lazy"></button><figcaption>A long drum roll before our products come out of the oven…</figcaption></figure></div>
+              <div class="col-6 col-md-4 col-lg-3"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Angel food cakes on cooling racks"><img src="images/gallery/thumbs/classroom-07-angel-cakes.jpg" data-full="images/gallery/classroom-07-angel-cakes.jpg" alt="Angel food cakes on cooling racks" width="800" height="491" loading="lazy"></button><figcaption>Different types of angel food cake. Do you know why angel food cake is so spongy?</figcaption></figure></div>
+              <div class="col-6 col-md-4 col-lg-3"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Cakes and cookies on cooling racks"><img src="images/gallery/thumbs/classroom-08-cakes-pastries.jpg" data-full="images/gallery/classroom-08-cakes-pastries.jpg" alt="Cakes and cookies on cooling racks" width="800" height="510" loading="lazy"></button><figcaption>We made some serious (and scientific) cakes and pastries to understand the functions of oils and fats.</figcaption></figure></div>
+              <div class="col-6 col-md-4 col-lg-3"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Jars of mayonnaise on the lab bench"><img src="images/gallery/thumbs/classroom-09-mayonnaise.jpg" data-full="images/gallery/classroom-09-mayonnaise.jpg" alt="Jars of mayonnaise on the lab bench" width="800" height="465" loading="lazy"></button><figcaption>Ever wonder how to make a good mayonnaise and a bad mayonnaise?</figcaption></figure></div>
+              <div class="col-6 col-md-4 col-lg-3"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Jars of jelly on a table"><img src="images/gallery/thumbs/classroom-10-jelly.jpg" data-full="images/gallery/classroom-10-jelly.jpg" alt="Jars of jelly on a table" width="800" height="584" loading="lazy"></button><figcaption>Ever wonder how to make a more gel-ly jelly?</figcaption></figure></div>
+              <div class="col-6 col-md-4 col-lg-3"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Trays of hard candy and fudge"><img src="images/gallery/thumbs/classroom-11-sugar-art.jpg" data-full="images/gallery/classroom-11-sugar-art.jpg" alt="Trays of hard candy and fudge" width="600" height="800" loading="lazy"></button><figcaption>Sophisticated sugar art from our students: we were making fudge and lollipops.</figcaption></figure></div>
+              <div class="col-6 col-md-4 col-lg-3"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Two pumpkin-shaped candies"><img src="images/gallery/thumbs/classroom-12-pumpkin-candy.jpg" data-full="images/gallery/classroom-12-pumpkin-candy.jpg" alt="Two pumpkin-shaped candies" width="600" height="800" loading="lazy"></button><figcaption>It was not part of the assignment, but one of our students made these cool pumpkin-shaped candies anyway.</figcaption></figure></div>
+              <div class="col-6 col-md-4 col-lg-3"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Fresh vegetables on drying trays"><img src="images/gallery/thumbs/classroom-13-drying-before.jpg" data-full="images/gallery/classroom-13-drying-before.jpg" alt="Fresh vegetables on drying trays" width="800" height="480" loading="lazy"></button><figcaption>Vegetables going into the drying oven…</figcaption></figure></div>
+              <div class="col-6 col-md-4 col-lg-3"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Dried vegetables on drying trays"><img src="images/gallery/thumbs/classroom-14-drying-after.jpg" data-full="images/gallery/classroom-14-drying-after.jpg" alt="Dried vegetables on drying trays" width="800" height="545" loading="lazy"></button><figcaption>…and coming out dried.</figcaption></figure></div>
+              <div class="col-6 col-md-4 col-lg-3"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Two trays of dried green beans"><img src="images/gallery/thumbs/classroom-15-beans-blanching.jpg" data-full="images/gallery/classroom-15-beans-blanching.jpg" alt="Two trays of dried green beans" width="800" height="316" loading="lazy"></button><figcaption>Can you tell which batch of beans went through blanching?</figcaption></figure></div>
+              <div class="col-6 col-md-4 col-lg-3"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Jars of dried fruits and vegetables"><img src="images/gallery/thumbs/classroom-16-dried-collection.jpg" data-full="images/gallery/classroom-16-dried-collection.jpg" alt="Jars of dried fruits and vegetables" width="800" height="600" loading="lazy"></button><figcaption>The colorful dried fruits and vegetables we made, all with clean labels.</figcaption></figure></div>
+              <div class="col-6 col-md-4 col-lg-3"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Jars of dried fruit"><img src="images/gallery/thumbs/classroom-17-product-test.jpg" data-full="images/gallery/classroom-17-product-test.jpg" alt="Jars of dried fruit" width="600" height="800" loading="lazy"></button><figcaption>The best and simplest product test: whichever jar is empty first after class holds the best product.</figcaption></figure></div>
+              <div class="col-6 col-md-4 col-lg-3"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Bags of green beans and trays of strawberries"><img src="images/gallery/thumbs/classroom-18-freezing.jpg" data-full="images/gallery/classroom-18-freezing.jpg" alt="Bags of green beans and trays of strawberries" width="800" height="400" loading="lazy"></button><figcaption>Some beans and strawberries survive freezing better than others, and we know why.</figcaption></figure></div>
+              <div class="col-6 col-md-4 col-lg-3"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Yogurt bacteria under the microscope"><img src="images/gallery/thumbs/classroom-19-yogurt-bacteria.jpg" data-full="images/gallery/classroom-19-yogurt-bacteria.jpg" alt="Yogurt bacteria under the microscope" width="600" height="800" loading="lazy"></button><figcaption>We made yogurt and looked at the yogurt bacteria under the microscope (with Gram staining).</figcaption></figure></div>
+            </div>
+          </div>
+
+          <!-- Our research group -->
+          <div class="gpane" id="pane-group">
+            <p class="subtitle">Some highlights of 2026</p>
+            <article class="highlight">
+              <p><span class="hl-num">1.</span> <strong>Different generations of scientists, all together!</strong> In this picture you can see my student Kayla Alexander, me, and my wonderful mentors from my postdoctoral training: Dr. Rima Kaddurah-Daouk, Dr. John Newman, and Dr. Kamil Borkowski. Also pictured are my colleagues Dr. Christopher Brydges and Mengjiang Huang.</p>
+              <div class="row g-3 g-md-4">
+                <div class="col-6 col-md-4"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Group photo at a restaurant"><img src="images/gallery/thumbs/research-05-generations.jpg" data-full="images/gallery/research-05-generations.jpg" alt="Group photo at a restaurant" width="800" height="600" loading="lazy"></button><figcaption>Different generations of scientists, all together!</figcaption></figure></div>
+              </div>
+            </article>
+            <article class="highlight">
+              <p><span class="hl-num">2.</span> My student <strong>Kayla</strong> presented her first Ph.D. poster at the 2026 Metabolomics Association of North America conference. She shared her findings on the metabolomic signatures associated with blood-based biomarkers of <strong>Alzheimer’s disease (AD)</strong>, highlighting <strong>connections between different metabolic pathways and AD-related signals in the periphery</strong>.</p>
+              <div class="row g-3 g-md-4">
+                <div class="col-6 col-md-4"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Kayla Alexander beside her poster"><img src="images/gallery/thumbs/research-04-kayla-poster.jpg" data-full="images/gallery/research-04-kayla-poster.jpg" alt="Kayla Alexander beside her poster" width="659" height="760" loading="lazy"></button><figcaption>Kayla Alexander with her poster.</figcaption></figure></div>
+              </div>
+            </article>
+            <article class="highlight">
+              <p><span class="hl-num">3.</span> It was a pleasure to present our work, <strong>“The Metabolome as a Readout for Adverse Social Exposome Influences on Human Health – A Roadmap for Modifiable Factors for Brain Health,”</strong> at the 2026 Alzheimer’s Association International Conference (AAIC). I could not be in London in person, but the organizers thoughtfully set up Zoom calls and put our faces on the big screen so that we could take part virtually.</p>
+              <p>Later in the year, I had the privilege of serving on the Scientific Program Committee for a conference dedicated to this topic, <a class="plain-link" href="https://www.alz.org/reducing-disparities-brain-health">AAIC Advancements: Reducing Disparities in Brain Health</a>. At both events, I was thrilled to learn about and discuss cutting-edge research and community efforts to <strong>document, understand, and address brain health disparities</strong> at multiple levels. I was also starstruck to meet our collaborator Dr. Amy Kind in person. She is a world-renowned clinician-scientist who led the team that developed the Neighborhood Atlas, a valuable resource for studying health disparities across the U.S.</p>
+              <div class="row g-3 g-md-4">
+                <div class="col-6 col-md-4"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: AAIC 2026 conference session"><img src="images/gallery/thumbs/research-01-aaic-panel.jpg" data-full="images/gallery/research-01-aaic-panel.jpg" alt="AAIC 2026 conference session" width="800" height="427" loading="lazy"></button><figcaption>Joining the AAIC 2026 session in London remotely.</figcaption></figure></div>
+                <div class="col-6 col-md-4"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: With Dr. Amy Kind"><img src="images/gallery/thumbs/research-03-amy-kind.jpg" data-full="images/gallery/research-03-amy-kind.jpg" alt="With Dr. Amy Kind" width="800" height="600" loading="lazy"></button><figcaption>With Dr. Amy Kind, celebrating Halloween after the conference.</figcaption></figure></div>
+              </div>
+            </article>
+            <article class="highlight">
+              <p><span class="hl-num">4.</span> Between tasks, it is always good to check on the instruments in the lab. Green lights are usually a good sign! This is our <strong>tandem mass spectrometer</strong>. We spent some time setting it up this year, and we hope to generate plenty of high-quality lipidomics data with it in the coming semesters.</p>
+              <div class="row g-3 g-md-4">
+                <div class="col-6 col-md-4"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Tandem mass spectrometer"><img src="images/gallery/thumbs/research-06-mass-spec.jpg" data-full="images/gallery/research-06-mass-spec.jpg" alt="Tandem mass spectrometer" width="800" height="452" loading="lazy"></button><figcaption>“Happy” instruments, happy lab.</figcaption></figure></div>
+              </div>
+            </article>
+            <article class="highlight">
+              <p><span class="hl-num">5.</span> I presented my findings on <strong>the blood lipidome of patients with Alzheimer’s disease</strong> at the 16th Fatty Acids in Cell Signaling Conference (FACS-2026). It was a great honor to receive the Early Career Award at a conference with more than three decades of history. Thank you, FACS!</p>
+              <div class="row g-3 g-md-4">
+                <div class="col-6 col-md-4"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: FACS 2026 Early Career Award plaque"><img src="images/gallery/thumbs/research-07-facs-award.jpg" data-full="images/gallery/research-07-facs-award.jpg" alt="FACS 2026 Early Career Award plaque" width="600" height="800" loading="lazy"></button><figcaption>The FACS 2026 Early Career Award.</figcaption></figure></div>
+              </div>
+            </article>
+            <article class="highlight">
+              <p><span class="hl-num">6.</span> Our group celebrated the end of the semester, and of 2026, with delicious food.</p>
+              <div class="row g-3 g-md-4">
+                <div class="col-6 col-md-4"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Group dinner"><img src="images/gallery/thumbs/research-09-group-dinner.jpg" data-full="images/gallery/research-09-group-dinner.jpg" alt="Group dinner" width="800" height="636" loading="lazy"></button><figcaption>Happy holidays from all of us!</figcaption></figure></div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Our department and campus -->
+          <div class="gpane" id="pane-dept">
+            <div class="gallery-intro">
+              <p>I think our department building is one of the most beautiful on campus. Not biased at all!</p>
+            </div>
+            <div class="row g-3 g-md-4">
+              <div class="col-6 col-md-3"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Magnolia blossoms"><img src="images/gallery/thumbs/campus-01-spring.jpg" data-full="images/gallery/campus-01-spring.jpg" alt="Magnolia blossoms" width="450" height="800" loading="lazy"></button><figcaption>Spring</figcaption></figure></div>
+              <div class="col-6 col-md-3"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Food Science and Nutritional Sciences building"><img src="images/gallery/thumbs/campus-02-summer.jpg" data-full="images/gallery/campus-02-summer.jpg" alt="Food Science and Nutritional Sciences building" width="800" height="600" loading="lazy"></button><figcaption>Summer</figcaption></figure></div>
+              <div class="col-6 col-md-3"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Autumn leaves"><img src="images/gallery/thumbs/campus-03-fall.jpg" data-full="images/gallery/campus-03-fall.jpg" alt="Autumn leaves" width="600" height="800" loading="lazy"></button><figcaption>Fall</figcaption></figure></div>
+              <div class="col-6 col-md-3"><figure class="shot"><button type="button" class="shot-btn" aria-label="View larger: Holiday tree in the building"><img src="images/gallery/thumbs/campus-04-winter.jpg" data-full="images/gallery/campus-04-winter.jpg" alt="Holiday tree in the building" width="600" height="800" loading="lazy"></button><figcaption>Winter</figcaption></figure></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>© 2027 Nuanyi Liang | Department of Food Science, Rutgers University</span>
+      <a href="mailto:nl628@sebs.rutgers.edu">nl628@sebs.rutgers.edu</a>
+    </div>
+  </footer>
+
+  <!-- Photo viewer for the gallery -->
+  <dialog id="lightbox" aria-label="Photo">
+    <form method="dialog"><button class="lightbox-close" aria-label="Close">&times;</button></form>
+    <img id="lightboxImg" alt="">
+    <p id="lightboxCap"></p>
+  </dialog>
+
+  <script>
+    (function () {
+      /* ----- Publication filter ----- */
+      var buttons = document.querySelectorAll('[data-filter]');
+      var pubs = document.querySelectorAll('.pub');
+      var status = document.getElementById('pubStatus');
+      var labels = { food: 'publications about food', brain: 'publications about brain health' };
+      var current = 'all';
+
+      function hasTag(el, tag) {
+        return (el.getAttribute('data-tags') || '').split(/\s+/).indexOf(tag) !== -1;
+      }
+      function applyFilter(filter) {
+        var shown = 0;
+        current = filter;
+        pubs.forEach(function (p) {
+          var ok = filter === 'all' || hasTag(p, filter);
+          p.hidden = !ok;
+          if (ok) shown++;
+        });
+        buttons.forEach(function (b) {
+          var on = b.getAttribute('data-filter') === filter;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        status.textContent = filter === 'all' ? 'Showing all ' + shown : 'Showing ' + shown + ' ' + labels[filter];
+      }
+      document.querySelectorAll('[data-count]').forEach(function (el) {
+        var key = el.getAttribute('data-count'), n = 0;
+        pubs.forEach(function (p) { if (hasTag(p, key)) n++; });
+        el.textContent = '(' + n + ')';
+      });
+      buttons.forEach(function (b) {
+        /* Click a button to show that theme; click it again to show everything */
+        b.addEventListener('click', function () {
+          var f = b.getAttribute('data-filter');
+          applyFilter(current === f ? 'all' : f);
+        });
+      });
+      applyFilter('all');
+      /* Research icons and links jump to the publications, filtered to that theme */
+      document.querySelectorAll('[data-filter-link]').forEach(function (a) {
+        a.addEventListener('click', function () { applyFilter(a.getAttribute('data-filter-link')); });
+      });
+
+      /* ----- Mobile menu ----- */
+      var toggler = document.querySelector('#siteNav .navbar-toggler');
+      var menu = document.getElementById('navMenu');
+      function setMenu(open) {
+        menu.classList.toggle('show', open);
+        toggler.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      toggler.addEventListener('click', function () { setMenu(!menu.classList.contains('show')); });
+      menu.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { setMenu(false); });
+      });
+
+      /* ----- Highlight the current section in the menu ----- */
+      var links = Array.prototype.slice.call(document.querySelectorAll('#siteNav .nav-link'));
+      var sections = links.map(function (l) { return document.querySelector(l.getAttribute('href')); });
+      var waiting = false;
+      function spy() {
+        waiting = false;
+        var line = window.innerHeight * 0.4, active = -1;
+        sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= line) active = i; });
+        links.forEach(function (l, i) { l.classList.toggle('active', i === active); });
+      }
+      window.addEventListener('scroll', function () {
+        if (!waiting) { waiting = true; window.requestAnimationFrame(spy); }
+      }, { passive: true });
+      window.addEventListener('resize', spy);
+      spy();
+
+      /* ----- Gallery: click a photo to view it larger ----- */
+      var box = document.getElementById('lightbox');
+      var big = document.getElementById('lightboxImg');
+      var capEl = document.getElementById('lightboxCap');
+      document.querySelectorAll('.shot-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var img = btn.querySelector('img');
+          var cap = btn.closest('figure').querySelector('figcaption');
+          big.src = img.getAttribute('data-full') || img.src;
+          big.alt = img.alt;
+          capEl.textContent = cap ? cap.textContent : '';
+          if (box.showModal) box.showModal(); else box.setAttribute('open', '');
+        });
+      });
+      /* Clicking the dark area around the photo closes it */
+      box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+    })();
+  </script>
+</body>
+</html>
